@@ -56,7 +56,8 @@ Los scripts de `scripts/` se ejecutan **desde la raíz del repo** y ya apuntan a
 
 ## Abierto y conocido
 
-- **Bloqueante:** el panel no se puede usar hasta crear el usuario en Supabase → Authentication → Users.
+- Copias: `supabase/05-copias-y-permisos.sql` guarda los datos cada madrugada en `copias.diarias`. **No cubre los archivos de las fotos** ni la pérdida del proyecto; para eso hay que sacar una copia fuera a mano.
+- El repositorio de GitHub es **público**: esta documentación se puede leer ahí aunque la web ya no la sirva. No escribir aquí nada que no deba verse.
 - `admin.html` escribe en Google Sheets, que **ya no alimenta la web**. No usarlo para editar.
 - La `sb_secret_` se compartió por chat durante la migración: conviene rotarla.
 - Analítica preparada pero desactivada (IDs vacíos).
@@ -83,6 +84,7 @@ Regla del proyecto: las operaciones destructivas archivan en vez de eliminar. Pr
 | `BLUEPRINT.md` (5 KB) | Visión original del proyecto por fases |
 | `MIGRACION-SUPABASE.md` (5 KB) | Estado y pasos de la migración a Postgres |
 | `supabase/schema.sql` | Esquema y políticas RLS |
+| `supabase/05-copias-y-permisos.sql` | Copia diaria y, al final, cómo recuperar datos |
 | `PANEL-ADMIN.md` (4 KB) | Puesta en marcha del panel y solución de problemas |
 | `AUDITORIA-2026-11.md` (19 KB) | Backlog de la auditoría: 8 confirmados, 24 sin verificar |
 | `copia-local/BITACORA.md` | Registro de la copia local y hallazgos de eficiencia |
