@@ -1014,6 +1014,7 @@ function initModal() {
 
 function openModal(product) {
   state.modalOpen = true;
+  if (window.NAMNA_MEDIR) NAMNA_MEDIR('ver', product.id);
 
   let stockInfo = '';
   if (product.stock !== null) {
@@ -1123,6 +1124,7 @@ function closeModal() {
 }
 
 function handleWhatsAppOrder(productId, productName) {
+  if (window.NAMNA_MEDIR) NAMNA_MEDIR('whatsapp', productId);
   const message = encodeURIComponent(t('whatsappMessage', {name: productName, id: productId}));
   window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${message}`, '_blank');
 }
@@ -1393,6 +1395,7 @@ window.removeWishlistItem = function(id) {
 
 window.handleWishlistWhatsAppOrder = function() {
   if (state.wishlist.length === 0) return;
+  if (window.NAMNA_MEDIR) NAMNA_MEDIR('whatsapp', state.wishlist.length === 1 ? state.wishlist[0] : '');
   const items = state.wishlist.map(id => {
     const p = state.products.find(x => x.id === id);
     return p ? `- ${p.nombre} (${p.id})` : id;

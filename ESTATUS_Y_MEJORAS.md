@@ -40,8 +40,8 @@ _Última revisión: 10‑nov‑2026_
 10. Minificar CSS/JS para producción (`styles.css` tiene ~2.200 líneas).
 
 ### 🟢 Prioridad baja (crecimiento)
-11. Activar Google Analytics 4 y Meta Pixel + banner de consentimiento de cookies (RGPD).
-12. Eventos de conversión: clic en WhatsApp, añadir a favoritos, búsqueda.
+11. ✅ (2026-12-29, `js/medir.js`) Recuento propio de visitas sin cookies, en el panel → «Visitas». Google Analytics y Meta Pixel solo harían falta para anuncios, y exigirían banner de cookies.
+12. Eventos de conversión: ✅ clic en WhatsApp y joya abierta. Faltan añadir a favoritos y búsqueda.
 13. Fase 2: login ligero o código VIP para mostrar `Precio_Mayorista`.
 14. Fase 4: pasarela de pago (Stripe/Redsys) con descuento de stock en la Hoja.
 15. PWA (manifest + service worker) para uso offline e "instalar app".
@@ -69,5 +69,5 @@ sin verificar. Los tres primeros por impacto:
 - [x] Corregir puntos 1 y 2 (seguridad) — hecho en el código; **falta desplegar el Apps Script** (`PANEL-ADMIN.md`)
 - [ ] Crear `js/config.js` (punto 3) — ahora la `APPS_SCRIPT_URL` está en 4 sitios: `app.js`, `producto.js`, `admin.html` y `panel.html`
 - [ ] Mostrar "Agotado" según stock (punto 8) — el panel ya permite editar el stock, falta que la web lo use
-- [ ] Activar analítica + cookies (punto 11)
+- [x] Contar visitas y clics en WhatsApp, sin cookies (punto 11)
 - [ ] Proteger `/panel.html` con auth básica en el hosting

@@ -11,6 +11,18 @@
 
 ---
 
+## 2026-12-29 — Contar visitas sin cookies
+
+Hasta ahora no se medía nada: ni qué joyas se miran, ni desde dónde llega la gente, ni cuántos pulsan WhatsApp.
+
+- **feat:** `supabase/07-visitas.sql` — tabla `medidas` con **solo totales por día** (visita y procedencia, joya abierta, clic en WhatsApp, idioma). La web únicamente puede sumar uno con `medir()`; leer exige ser administrador. Los valores que no están en las listas se descartan, así que nadie puede llenar la tabla.
+- **feat:** `js/medir.js` — sin cookies ni identificadores, y sin guardar nada en el dispositivo del visitante. No cuenta robots, copias locales ni los navegadores donde se haya entrado al panel. Si falla, la tienda sigue igual.
+- **feat:** `panel.html` — pestaña «Visitas»: 7, 30 o 90 días, joyas más abiertas, procedencia (con las IA por separado) e idioma.
+- **docs:** `privacidad.html` explica el recuento, en español e inglés.
+- **test:** 19 comprobaciones de la base (permisos y recuento), 26 de la web con visitantes simulados y 12 del panel.
+- **Límites:** cuenta visitas, no personas. Los clics de WhatsApp no son mensajes enviados. Muchas aplicaciones no dicen de dónde viene la visita y sale como «Directo o sin identificar». `medir()` es pública: alguien podría inflar los números, pero no leer ni tocar nada más. `medidas` no entra en la copia diaria.
+- **Orden al publicar:** primero el SQL en Supabase, después la web.
+
 ## 2026-12-29 — Que las IA y los buscadores puedan leer el catálogo
 
 Los robots de ChatGPT, Claude y Perplexity no ejecutan JavaScript: en la portada leían «Cargando piezas…» y en las fichas «Producto no encontrado», sin un solo nombre ni precio.
@@ -30,7 +42,7 @@ Los robots de ChatGPT, Claude y Perplexity no ejecutan JavaScript: en la portada
 - **feat:** `panel.html` — al subir una foto se crea también su versión pequeña (recorte 3:4, 720 px) en la carpeta `_mini/` de Storage. Un aviso con el botón «Crear ahora» la genera para las fotos que ya existían; las grandes no se tocan.
 - **perf:** `app.js` — tarjetas, novedades, búsqueda, favoritos y tira de fotos del modal usan la pequeña. La principal del modal, la ficha y los datos para Google siguen con la grande. Mientras llega la grande se ve la pequeña. Medido en local con red simulada: catálogo completo de 1.830 a 712 KB; primeras fotos en 4G floja, de 4,0 a 2,3 s.
 - **fix:** `panel.html` — Safari no sabe crear WebP y subía un PNG mucho más pesado; ahora usa JPEG.
-- **Pendiente:** pulsar «Crear ahora» en el panel una vez publicado. Hasta entonces la web sigue con las fotos grandes.
+- **Hecho el mismo día:** «Crear ahora» pulsado en el panel real: 62 de 62 creadas y coinciden con su original. En la web real, móvil con 4G lento: primeras fotos de 4,3 a 2,2 s y catálogo entero de 10,9 a 5,1 s. Con 4G normal apenas se nota.
 
 ## 2026-12-29 — Copia diaria de los datos y permisos de Supabase
 
