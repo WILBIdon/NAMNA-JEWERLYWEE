@@ -11,6 +11,15 @@
 
 ---
 
+## 2026-12-29 — Sacar la documentación de la raíz pública
+
+- **security:** Railway servía el repositorio entero: `/CLAUDE.md`, `/MIGRACION-SUPABASE.md`, `/supabase/schema.sql`, `/scripts/migrar-a-supabase.mjs`, `/_archivo/panel-v1-appsscript.html` y `/package.json` devolvían 200 desde `www.namnafine.com`. Era el mapa de las debilidades del sitio al alcance de cualquiera. El sitio servible se mueve a `publico/` y `npm start` pasa a `npx serve publico`. La documentación, `supabase/`, `scripts/`, `_archivo/` y `servidor_google_apps_script.js` se quedan en la raíz, fuera del directorio servido. Nada se borra.
+- **chore:** `scripts/generar-sitemap.mjs`, `scripts/mapear-textos.mjs` y `scripts/subir-imagenes-sitio.mjs` apuntan ahora a `publico/js/config.js`, `publico/<pagina>.html` y `publico/assets/`. Se ejecutan desde la raíz del repo como siempre.
+- **test:** probado en local — las 7 páginas, `css/`, `js/`, `assets/`, logos, `robots.txt` y `sitemap.xml` siguen respondiendo 200; los 6 archivos sensibles devuelven 404. El 301 que `serve` hace de `*.html` a URL sin extensión sigue vivo (no se toca aquí: es otro ticket en la auditoría).
+- Verificar en producción con el mismo bucle de `curl` tras el despliegue.
+
+---
+
 ## 2026-11-10 — Auditoría: cerrar la escritura y el XSS
 
 Auditoría en paralelo de 7 dimensiones con verificación adversarial de cada hallazgo. 12 confirmados, más 30 sin verificar por caída de los verificadores. Lo que se arregló aquí:

@@ -23,7 +23,7 @@ const SITIO = 'https://www.namnafine.com';
 
 // La clave publicable sale del propio config.js del sitio: es pública
 // por diseño y así no hay un segundo sitio donde mantenerla.
-const cfg = readFileSync('js/config.js', 'utf8');
+const cfg = readFileSync('publico/js/config.js', 'utf8');
 const URL_SB = (cfg.match(/SUPABASE_URL:\s*'([^']+)'/) || [])[1];
 const CLAVE  = (cfg.match(/SUPABASE_ANON_KEY:\s*'([^']+)'/) || [])[1];
 
@@ -114,7 +114,7 @@ if (DRY) {
   console.log(xml);
   console.log(`\n  --dry: ${bloques.length} URLs (${ESTATICAS.length} estáticas + ${productos.length} productos). No se ha escrito nada.\n`);
 } else {
-  writeFileSync('sitemap.xml', xml);
+  writeFileSync('publico/sitemap.xml', xml);
   console.log(`\n  ✓ sitemap.xml: ${bloques.length} URLs — ${ESTATICAS.length} estáticas + ${productos.length} fichas de producto`);
   console.log(`  (antes tenía 6 y ninguna de producto)\n`);
 }

@@ -1,6 +1,8 @@
 # NAMNA Fine Jewelry — contexto del proyecto
 
-Catálogo de joyería **estático** (HTML + CSS + JS vanilla, sin build ni framework). El pedido se cierra por WhatsApp; no hay checkout. Alojado en Railway (`namnafine.com`), que hoy sirve desde Miami.
+Catálogo de joyería **estático** (HTML + CSS + JS vanilla, sin build ni framework). El pedido se cierra por WhatsApp; no hay checkout. Alojado en Railway (`namnafine.com`), que hoy sirve desde Ashburn, Virginia.
+
+**El sitio servible vive en `publico/`.** `npm start` → `npx serve publico`. Todo lo que está fuera (documentación, `supabase/`, `scripts/`, `_archivo/`, `servidor_google_apps_script.js`, `package.json`) no se publica en internet.
 
 **En migración de Google Sheets a Supabase.** Las dos rutas conviven y `js/datos.js` elige:
 
@@ -16,29 +18,31 @@ La ruta activa depende de si `SUPABASE_URL` está relleno en `js/config.js`. Vac
 
 | Archivo | Rol |
 |---|---|
-| `index.html` | Portada y catálogo |
-| `producto.html?id=XXX` | Ficha individual (`js/producto.js`) |
-| `info.html` | Info/contacto/FAQ — **106 KB, no leer entero** (ver abajo) |
-| `privacidad.html` | Legal |
-| `panel.html` | **Panel de gestión**: CRUD sobre Supabase, Auth propia, WebP al subir (`noindex`) |
-| `admin.html` | Panel antiguo: documentación y prueba de API (`noindex`) |
-| `generador-seo.html` | Generador de JSON-LD (`noindex`) |
-| `js/config.js` | **Configuración única.** Se carga antes que todo lo demás |
-| `js/datos.js` | **Capa de datos.** Supabase primero, Apps Script de respaldo |
-| `js/app.js` (1310 ln) | Catálogo: carga, caché, i18n, render, wishlist, búsqueda. `CONFIG` al inicio |
-| `js/producto.js` (782 ln) | Ficha. **Duplica** carga/caché/i18n/`formatPrice` de `app.js` |
-| `js/shield.js` | Anti-clonación (clic derecho, selección, DevTools, anti-iframe) |
-| `css/styles.css` (2172 ln), `css/wishlist_search.css` | Estilos |
-| `servidor_google_apps_script.js` (46 KB) | Backend. **No se ejecuta aquí**: se pega en el editor de Apps Script. BLOQUE 5 = API de escritura del panel |
-| `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | SEO e IA |
+| `publico/index.html` | Portada y catálogo |
+| `publico/producto.html?id=XXX` | Ficha individual (`publico/js/producto.js`) |
+| `publico/info.html` | Info/contacto/FAQ — **106 KB, no leer entero** (ver abajo) |
+| `publico/privacidad.html` | Legal |
+| `publico/panel.html` | **Panel de gestión**: CRUD sobre Supabase, Auth propia, WebP al subir (`noindex`) |
+| `publico/admin.html` | Panel antiguo: documentación y prueba de API (`noindex`) |
+| `publico/generador-seo.html` | Generador de JSON-LD (`noindex`) |
+| `publico/js/config.js` | **Configuración única.** Se carga antes que todo lo demás |
+| `publico/js/datos.js` | **Capa de datos.** Supabase primero, Apps Script de respaldo |
+| `publico/js/app.js` (1310 ln) | Catálogo: carga, caché, i18n, render, wishlist, búsqueda. `CONFIG` al inicio |
+| `publico/js/producto.js` (782 ln) | Ficha. **Duplica** carga/caché/i18n/`formatPrice` de `app.js` |
+| `publico/js/shield.js` | Anti-clonación (clic derecho, selección, DevTools, anti-iframe) |
+| `publico/css/styles.css` (2172 ln), `publico/css/wishlist_search.css` | Estilos |
+| `publico/robots.txt`, `publico/sitemap.xml`, `publico/llms.txt`, `publico/llms-full.txt` | SEO e IA |
+| `servidor_google_apps_script.js` (46 KB) | **Fuera de `publico/`.** Se pega en el editor de Apps Script. BLOQUE 5 = API de escritura del panel |
 
 ## Comandos
 
 ```bash
-npm start   # npx serve . → http://localhost:3000
+npm start   # npx serve publico → http://localhost:3000
 ```
 
 No hay tests, lint ni build. Sin `-s` en `serve`: esa bandera redirige `info.html` a `index.html`.
+
+Los scripts de `scripts/` se ejecutan **desde la raíz del repo** y ya apuntan a `publico/...` para leer HTML, `js/config.js` y `assets/`. Si añades uno nuevo que lea del sitio, usa la misma convención.
 
 ## Reglas del proyecto
 
@@ -85,6 +89,6 @@ Regla del proyecto: las operaciones destructivas archivan en vez de eliminar. Pr
 
 ## Economía de tokens
 
-- `info.html` (106 KB ≈ 27 k tokens) y `servidor_google_apps_script.js` (36 KB): localizar con `grep -n` y leer solo el rango con `sed -n 'A,Bp'`. Nunca `cat` completo.
-- `assets/` tiene cada imagen en `.png` y `.webp`; `Fotos WEB Defaul/` son fotos de respaldo. No inspeccionarlas salvo que la tarea sea de imágenes.
-- Para entender cualquier lógica del catálogo, `js/app.js` es la fuente; `producto.js` es su copia parcial.
+- `publico/info.html` (106 KB ≈ 27 k tokens) y `servidor_google_apps_script.js` (36 KB): localizar con `grep -n` y leer solo el rango con `sed -n 'A,Bp'`. Nunca `cat` completo.
+- `publico/assets/` tiene cada imagen en `.png` y `.webp`; `publico/Fotos WEB Defaul/` son fotos de respaldo. No inspeccionarlas salvo que la tarea sea de imágenes.
+- Para entender cualquier lógica del catálogo, `publico/js/app.js` es la fuente; `publico/js/producto.js` es su copia parcial.

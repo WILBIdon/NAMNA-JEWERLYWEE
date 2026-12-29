@@ -41,10 +41,10 @@ try { ({ default: sharp } = await import('sharp')); } catch {}
  * la constante HUECOS de panel.html.
  */
 const HUECOS = [
-  { clave: 'hero_main',   archivo: 'assets/hero_jewelry.webp' },
-  { clave: 'hero_info',   archivo: 'assets/hero_info.webp' },
-  { clave: 'info_card_1', archivo: 'assets/quienes_somos.webp' },
-  { clave: 'info_card_2', archivo: 'assets/envios.webp' }
+  { clave: 'hero_main',   archivo: 'publico/assets/hero_jewelry.webp' },
+  { clave: 'hero_info',   archivo: 'publico/assets/hero_info.webp' },
+  { clave: 'info_card_1', archivo: 'publico/assets/quienes_somos.webp' },
+  { clave: 'info_card_2', archivo: 'publico/assets/envios.webp' }
 ];
 
 const cab = {

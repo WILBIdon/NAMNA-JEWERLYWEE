@@ -4,7 +4,7 @@
   "description": "Catálogo inteligente NAMNA",
   "main": "index.html",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve publico"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",
