@@ -34,7 +34,7 @@ _Última revisión: 10‑nov‑2026_
 ### 🟡 Prioridad media (rendimiento / mantenimiento)
 5. Código duplicado entre `app.js` y `producto.js` (carga, caché, i18n, `formatPrice`…). → Extraer módulo común.
 6. ~~Limpiar archivos sobrantes~~ → ✅ **Hecho 09‑nov‑2026.** `Untitled.html` en `_archivo/`, `gemini-code-*.md` renombrado a `BLUEPRINT.md`.
-7. `sitemap.xml` tiene 6 URLs: generar URLs por producto (`producto.html?id=`) o páginas estáticas por producto para SEO real.
+7. ✅ (2026-12-29, `scripts/generar-paginas.mjs`) `sitemap.xml` tiene 6 URLs: generar URLs por producto (`producto.html?id=`) o páginas estáticas por producto para SEO real.
 8. Mostrar **"Agotado"** cuando `Stock = 0` (adelanto de Fase 3).
 9. Imágenes: servir siempre `.webp` con `<picture>` y `loading="lazy"`; eliminar los `.png` duplicados si no se usan.
 10. Minificar CSS/JS para producción (`styles.css` tiene ~2.200 líneas).

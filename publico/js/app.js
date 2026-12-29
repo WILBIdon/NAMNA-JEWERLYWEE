@@ -263,6 +263,17 @@ function initMobileMenu() {
 // 1. Si hay caché válido → muestra INSTANTÁNEO, luego actualiza en background
 // 2. Si no hay caché → muestra skeletons + espera al servidor
 // ═══════════════════════════════════════════════════════════════
+/**
+ * Páginas propias de cada pieza (scripts/generar-paginas.mjs). Las direcciones
+ * salen de las tarjetas que ya vienen escritas en el HTML, así solo se enlaza
+ * lo que existe: una pieza recién creada usa /producto?id= hasta que se genera.
+ */
+const FICHAS = {};
+document.querySelectorAll('#products-grid [data-id]').forEach(el => {
+  FICHAS[el.dataset.id] = { es: el.dataset.es, en: el.dataset.en };
+});
+const urlPieza = id => (FICHAS[id] && FICHAS[id][state.lang]) || `/producto?id=${encodeURIComponent(id)}`;
+
 async function loadProducts() {
   // PASO 1: Intentar caché primero (carga instantánea)
   const cached = loadFromCache();
@@ -341,7 +352,14 @@ async function loadFromServer() {
     }
   }
 
-  // Si todo falla, catálogo vacío
+  // Si todo falla, se dejan las tarjetas que venían en el HTML: enlazan a su ficha
+  if (Object.keys(FICHAS).length) {
+    hideSkeletons();
+    const nuevos = dom.nuevosGrid && dom.nuevosGrid.closest('.nuevos-section');
+    if (nuevos) nuevos.style.display = 'none';
+    return;
+  }
+
   state.products = [];
   state.dataSource = 'error';
   finishLoading();
@@ -678,7 +696,8 @@ function showSkeletons() {
         </div>
       </article>`;
   }
-  dom.productsGrid.innerHTML = html;
+  // Con las tarjetas ya escritas en el HTML no hace falta taparlas
+  if (!Object.keys(FICHAS).length) dom.productsGrid.innerHTML = html;
   
   // También mostrar skeletons en novedades
   if (dom.nuevosGrid) {
@@ -876,7 +895,7 @@ function injectProductSchema(products) {
       "itemCondition": "https://schema.org/NewCondition",
       // Cada oferta a SU ficha. Antes las 17 apuntaban a la portada,
       // asi que un motor no podia llevar al comprador a la pieza.
-      "url": `https://www.namnafine.com/producto?id=${encodeURIComponent(p.id)}`,
+      "url": `https://www.namnafine.com${urlPieza(p.id)}`,
       "seller": { "@type": "Organization", "name": "NAMNA Fine Jewelry" }
     } } : {})
   }));
@@ -929,12 +948,9 @@ function createProductCard(product, index) {
   // existian pero no habia camino. El modal se sigue abriendo igual,
   // interceptando el clic; quien navegue con teclado o abra en pestana
   // nueva llega a la pagina de verdad.
-  // Sin la extension .html: el servidor estatico redirige
-  // /producto.html?id=X a /producto TIRANDO la cadena de consulta, asi
-  // que el enlace acabaria en "Producto no encontrado". /producto?id=X
-  // se sirve directamente con 200. Es la misma forma que ya usan el
-  // canonical y el boton de compartir (js/producto.js:546).
-  const enlace = `producto?id=${encodeURIComponent(product.id)}`;
+  // /producto sin la extension .html: con ella, el servidor redirige y
+  // pierde el ?id=.
+  const enlace = urlPieza(product.id);
 
   card.innerHTML = `
     <div class="product-card-image">
@@ -1114,7 +1130,7 @@ window.handleWhatsAppOrder = handleWhatsAppOrder;
 
 // ── Share Product Link ──
 window.shareProductLink = function(productId, productName) {
-  const shareUrl = `${window.location.origin}/producto?id=${encodeURIComponent(productId)}`;
+  const shareUrl = window.location.origin + urlPieza(productId);
 
   // Try native Web Share API first (mobile)
   if (navigator.share) {

@@ -4,7 +4,8 @@
   "description": "Catálogo inteligente NAMNA",
   "main": "index.html",
   "scripts": {
-    "start": "npx serve publico"
+    "start": "node scripts/arrancar.mjs",
+    "paginas": "node scripts/generar-paginas.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

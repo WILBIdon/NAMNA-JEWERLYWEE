@@ -1,38 +1,29 @@
-# NAMNA Fine Jewelry — robots.txt
-# https://www.namnafine.com/
+# NAMNA Fine Jewelry — https://www.namnafine.com/
+#
+# Todo el catálogo se puede leer; las páginas de gestión, no. Los robots de IA
+# van en el mismo grupo que «*» a propósito: con un grupo propio dejarían de
+# aplicarse las líneas Disallow.
+#
+#   Buscan para responder:   OAI-SearchBot (ChatGPT), Claude-SearchBot, PerplexityBot, Googlebot, Bingbot
+#   Entran si alguien pide:  ChatGPT-User, Claude-User, Perplexity-User
+#   Aprenden de la web:      GPTBot, ClaudeBot, Google-Extended (Gemini)
+#   Grok (xAI) no publica el nombre de su robot: le vale el «*».
 
-# ── Allow all search engines ──
 User-agent: *
-Allow: /
-Disallow: /admin.html
-Disallow: /panel.html
-Disallow: /generador-seo.html
-Disallow: /_archivo/
-
-# ── Explicitly welcome AI crawlers ──
-User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /panel
+Disallow: /generador-seo
 
-User-agent: Bytespider
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-# ── Sitemaps & AI Discovery ──
 Sitemap: https://www.namnafine.com/sitemap.xml

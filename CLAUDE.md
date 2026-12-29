@@ -2,7 +2,7 @@
 
 Catálogo de joyería **estático** (HTML + CSS + JS vanilla, sin build ni framework). El pedido se cierra por WhatsApp; no hay checkout. Alojado en Railway (`namnafine.com`), que hoy sirve desde Ashburn, Virginia.
 
-**El sitio servible vive en `publico/`.** `npm start` → `npx serve publico`. Todo lo que está fuera (documentación, `supabase/`, `scripts/`, `_archivo/`, `servidor_google_apps_script.js`, `package.json`) no se publica en internet.
+**El sitio servible vive en `publico/`.** `npm start` → `scripts/arrancar.mjs` (sirve `publico/` y regenera las páginas cada 15 min). Todo lo que está fuera (documentación, `supabase/`, `scripts/`, `_archivo/`, `servidor_google_apps_script.js`, `package.json`) no se publica en internet.
 
 **En migración de Google Sheets a Supabase.** Las dos rutas conviven y `js/datos.js` elige:
 
@@ -31,13 +31,16 @@ La ruta activa depende de si `SUPABASE_URL` está relleno en `js/config.js`. Vac
 | `publico/js/producto.js` (782 ln) | Ficha. **Duplica** carga/caché/i18n/`formatPrice` de `app.js` |
 | `publico/js/shield.js` | Anti-clonación (clic derecho, selección, DevTools, anti-iframe) |
 | `publico/css/styles.css` (2172 ln), `publico/css/wishlist_search.css` | Estilos |
-| `publico/robots.txt`, `publico/sitemap.xml`, `publico/llms.txt`, `publico/llms-full.txt` | SEO e IA |
+| `publico/{es,en,de,fr,it,pt}/…` | **Generado, no editar.** Una página por pieza e idioma, con el texto ya escrito para buscadores e IA |
+| `scripts/generar-paginas.mjs`, `scripts/idiomas-fichas.mjs` | Generador y sus textos en 6 idiomas. También escribe `sitemap.xml`, `llms.txt` y las zonas `<!-- GEN:… -->` y `data-txt` de `index.html` e `info.html` |
+| `publico/robots.txt` | A mano. Los robots de IA van en el mismo grupo que `*` |
 | `servidor_google_apps_script.js` (46 KB) | **Fuera de `publico/`.** Se pega en el editor de Apps Script. BLOQUE 5 = API de escritura del panel |
 
 ## Comandos
 
 ```bash
-npm start   # npx serve publico → http://localhost:3000
+npm start         # sirve publico/ en http://localhost:3000 y regenera las páginas
+npm run paginas   # solo regenerar las páginas desde Supabase
 ```
 
 No hay tests, lint ni build. Sin `-s` en `serve`: esa bandera redirige `info.html` a `index.html`.
@@ -52,6 +55,7 @@ Los scripts de `scripts/` se ejecutan **desde la raíz del repo** y ya apuntan a
 - Idioma por defecto: **EN**. Todo texto nuevo necesita par ES/EN.
 - Caché doble de 6 h (servidor + navegador): un cambio en la hoja no se ve hasta refrescar caché desde `admin.html`.
 - La copia local de trabajo vive en `copia-local/` (ignorada por git). **Excluirla de las búsquedas** o cada resultado sale duplicado.
+- Las páginas generadas solo afirman lo que está en la base. El metal, las piedras y el peso salen de las líneas «• Clave: valor» de `descripcion_es`; una piedra nueva se añade en `PIEDRAS` (`scripts/idiomas-fichas.mjs`).
 - `_archivo/` guarda archivos retirados. No se publica ni se enlaza; ignorar en búsquedas.
 
 ## Abierto y conocido
