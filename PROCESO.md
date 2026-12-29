@@ -27,7 +27,7 @@ flowchart LR
 | Lógica cliente | JS | `js/app.js`, `js/producto.js`, `js/shield.js` |
 | Estilos | CSS | `css/styles.css`, `css/wishlist_search.css` |
 | Herramientas internas | HTML | `admin.html`, `generador-seo.html` |
-| SEO / IA | Texto / XML | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` |
+| SEO / IA | Texto / XML | `robots.txt`, `sitemap.xml`, `llms.txt` y las páginas de `publico/<idioma>/` (las escribe `scripts/generar-paginas.mjs`) |
 
 ---
 
@@ -90,7 +90,7 @@ flowchart LR
 ## 6. Desarrollo local y despliegue
 ```bash
 npm install
-npm start        # npx serve .  → http://localhost:3000
+npm start        # scripts/arrancar.mjs → http://localhost:3000
 ```
 - **Frontend**: sitio estático (cualquier hosting estático).
 - **Backend**: pegar `servidor_google_apps_script.js` en Apps Script → *Implementar → Aplicación web* (acceso: cualquiera) → copiar la URL en `CONFIG.APPS_SCRIPT_URL` de `js/app.js`, `js/producto.js` y `admin.html`.

@@ -541,9 +541,31 @@ function renderProduct(product) {
   document.title = `${product.nombre} — NAMNA Fine Jewelry`;
 }
 
+/**
+ * Dirección de la pieza. La buena es su página propia (scripts/generar-paginas.mjs),
+ * que enseña foto y precio al compartirla; se usa en cuanto se confirma que existe.
+ */
+const fichasVistas = {};
+function urlPieza(product) {
+  return `${CONFIG.SITE_URL}${fichasVistas[state.lang + product.id] || `/producto?id=${encodeURIComponent(product.id)}`}`;
+}
+async function buscarFicha(product) {
+  const clave = state.lang + product.id;
+  if (clave in fichasVistas) return;
+  fichasVistas[clave] = '';
+  const nombre = product.id.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const ruta = `/${state.lang}/${state.lang === 'es' ? 'joyas' : 'jewelry'}/${nombre}`;
+  try {
+    if (!(await fetch(ruta, { method: 'HEAD' })).ok) return;
+    fichasVistas[clave] = ruta;
+    if (state.product && state.lang + state.product.id === clave) updateMetaTags(state.product);
+  } catch (err) { /* se queda la dirección de siempre */ }
+}
+
 // ── Update Meta Tags for SEO / Social Sharing ──
 function updateMetaTags(product) {
-  const productUrl = `${CONFIG.SITE_URL}/producto?id=${encodeURIComponent(product.id)}`;
+  const productUrl = urlPieza(product);
+  buscarFicha(product);
   const desc = product.descripcion || `${getSingularCategory(product.categoria)} by NAMNA Fine Jewelry. 18k gold with natural stones.`;
   const image = product.imagenes[0];
 
@@ -629,7 +651,7 @@ function updateMetaTags(product) {
 
 // ── Share Product ──
 function shareProduct(product) {
-  const shareUrl = `${CONFIG.SITE_URL}/producto?id=${encodeURIComponent(product.id)}`;
+  const shareUrl = urlPieza(product);
 
   // Try native Web Share API first (mobile)
   if (navigator.share) {

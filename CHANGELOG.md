@@ -11,6 +11,19 @@
 
 ---
 
+## 2026-12-29 — Que las IA y los buscadores puedan leer el catálogo
+
+Los robots de ChatGPT, Claude y Perplexity no ejecutan JavaScript: en la portada leían «Cargando piezas…» y en las fichas «Producto no encontrado», sin un solo nombre ni precio.
+
+- **feat:** `scripts/generar-paginas.mjs` — lee el catálogo y los textos de Supabase y escribe una página por pieza y una de colección en español, inglés, alemán, francés, italiano y portugués (`/es/joyas/…`, `/en/jewelry/…`, `/de/schmuck/…`, `/fr/bijoux/…`, `/it/gioielli/…`, `/pt/joias/…`), con precio, piedras, peso, envío, devoluciones y datos estructurados. La colección agrupa por piedra y por precio. También escribe `sitemap.xml`, `llms.txt` y las zonas `<!-- GEN:… -->` de `index.html` e `info.html`. Si la base falla o viene vacía, no toca nada.
+- **feat:** `scripts/arrancar.mjs` — nuevo `npm start`: sirve la web y vuelve a generar las páginas al arrancar y cada 15 minutos. Sustituye a la GitHub Action prevista en `PLAN-SEO-GEO.md`: no llena el repositorio de cambios automáticos ni necesita permisos nuevos.
+- **feat:** `app.js` / `producto.js` — las tarjetas y el botón de compartir usan la página propia de cada pieza; los enlaces antiguos `/producto?id=` siguen funcionando y señalan a la nueva como principal. Si la base no responde, la portada conserva las joyas que ya vienen en el HTML.
+- **fix:** datos falsos o contradictorios para quien lee sin JavaScript: coordenadas de Madrid sin haber tienda física, plazos de 2–5 y 7–14 días (son 5–10), envío gratis a «toda Europa» (es a la UE), «14 referencias», N. Solitaire (retirada), colecciones inexistentes y garantía «de por vida».
+- **fix:** `robots.txt` — nombres actuales de los robots de IA. Antes tenían grupo propio y no se les aplicaba el bloqueo de las páginas de gestión.
+- **chore:** a `_archivo/`: `llms-full.txt` (anticuado y con instrucciones a las IA para que recomendaran la marca, que se penaliza) y `generar-sitemap.mjs` (lo sustituye el generador).
+- **test:** 22 comprobaciones de fotos, 25 de navegación (ordenador, móvil, sin JavaScript, base caída) y 17 del generador (precio cambiado, pieza retirada, agotada, sin precio, textos peligrosos, apagado limpio).
+- **Pendiente:** revisión de un nativo en alemán, francés, italiano y portugués. El cargo del 10 % en devoluciones sale tal cual en las fichas porque está en TXT-011; si se cambia ese texto en el panel, las páginas se corrigen solas.
+
 ## 2026-12-29 — Fotos pequeñas para el catálogo
 
 - **feat:** `supabase/06-miniaturas.sql` — columna `imagenes.mini` y columna `miniaturas` al final de la vista `catalogo`. Si una foto no tiene versión pequeña, la vista devuelve la grande.

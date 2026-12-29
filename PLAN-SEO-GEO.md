@@ -2,7 +2,7 @@
 **Mercado objetivo:** búsqueda en Europa (ES primario, EN como lengua franca del resto de la UE)
 **Línea base (2026-10-27):** Search SEO 46/100 (F) · AI Visibility 40/100 (F, limitado por fallo sev-5)
 **Stack:** estático en Railway, deploy automático desde GitHub `main`, catálogo en Google Sheets vía Apps Script + gviz
-**Decisiones cerradas (2026-10-27):** solo online, sin tienda física · `x-default` → EN · checkout se queda en WhatsApp · publicación cron 6 h + botón manual
+**Decisiones cerradas (2026-10-27):** solo online, sin tienda física · `x-default` → EN · checkout se queda en WhatsApp · publicación ~~cron 6 h + botón manual~~ → las páginas se regeneran solas en el servidor cada 15 min (2026-12-29, `scripts/arrancar.mjs`)
 **Principio rector:** cada módulo se despliega solo, se verifica solo y se puede revertir solo. Nada que hoy funcione se elimina — se le añade una capa estática por debajo.
 
 ---
@@ -201,6 +201,8 @@ Lo que permite a un motor de IA corroborar que la marca existe.
 
 ## M7 — Comercio por IA y agent-readiness
 Hoy este eje está en **0/100**: compra solo por WhatsApp, sin checkout programático, sin feed.
+
+> **Corrección (2026-12-29):** Merchant Center exige carrito y pago en la propia web ([requisitos](https://support.google.com/merchants/answer/6363310)). Con la venta por WhatsApp el feed **no** es viable; queda aparcado hasta que haya pago online.
 
 - **Feed de producto para Google Merchant Center** — se genera gratis desde `data/catalog.json` de M3.1 y abre los listados gratuitos de Shopping en toda Europa. Mejor relación impacto/esfuerzo de este módulo.
 - `shippingDetails` y `hasMerchantReturnPolicy` por país en cada `Offer`; `sku`, `priceValidUntil`. Sin esto no hay elegibilidad para fichas de producto enriquecidas.

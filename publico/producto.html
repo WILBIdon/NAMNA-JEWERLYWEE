@@ -14,13 +14,13 @@
     <meta name="description" id="meta-description" content="NAMNA Fine Jewelry. Premium 18k jewelry with real diamonds and natural stones.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#3B4643">
-    <link rel="canonical" id="meta-canonical" href="https://www.namnafine.com/producto.html">
+    <link rel="canonical" id="meta-canonical" href="https://www.namnafine.com/en/jewelry">
 
     <!-- Open Graph (updated dynamically by JS) -->
     <meta property="og:title" id="og-title" content="NAMNA Fine Jewelry">
     <meta property="og:description" id="og-description" content="Premium 18k fine jewelry with real diamonds and natural stones.">
     <meta property="og:type" content="product">
-    <meta property="og:url" id="og-url" content="https://www.namnafine.com/producto.html">
+    <meta property="og:url" id="og-url" content="https://www.namnafine.com/en/jewelry">
     <meta property="og:image" id="og-image" content="https://www.namnafine.com/assets/hero_jewelry.webp">
     <meta property="og:site_name" content="NAMNA Fine Jewelry">
     <meta property="og:locale" content="es_ES">
@@ -32,20 +32,8 @@
     <meta name="twitter:description" id="tw-description" content="Premium 18k fine jewelry with real diamonds and natural stones.">
     <meta name="twitter:image" id="tw-image" content="https://www.namnafine.com/assets/hero_jewelry.webp">
 
-    <!-- Hreflang -->
-    <link rel="alternate" hreflang="es" href="https://www.namnafine.com/producto.html">
-    <link rel="alternate" hreflang="en" href="https://www.namnafine.com/producto.html">
-    <link rel="alternate" hreflang="x-default" href="https://www.namnafine.com/producto.html">
-
-    <!-- Schema.org: Product (updated dynamically by JS) -->
-    <script type="application/ld+json" id="product-schema">
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "NAMNA Fine Jewelry",
-      "brand": { "@type": "Brand", "name": "NAMNA Fine Jewelry" }
-    }
-    </script>
+    <!-- Schema.org: Product (lo escribe js/producto.js con los datos de la pieza) -->
+    <script type="application/ld+json" id="product-schema">{}</script>
 
     <!-- BreadcrumbList Schema -->
     <script type="application/ld+json" id="breadcrumb-schema">
@@ -53,8 +41,7 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "NAMNA Fine Jewelry", "item": "https://www.namnafine.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Product", "item": "https://www.namnafine.com/producto.html" }
+        { "@type": "ListItem", "position": 1, "name": "NAMNA Fine Jewelry", "item": "https://www.namnafine.com/" }
       ]
     }
     </script>
@@ -134,7 +121,7 @@
         <!-- Loader -->
         <div id="product-loader" class="loader">
             <div class="loader-spinner"></div>
-            <span>Cargando pieza...</span>
+            <noscript><a href="/es/joyas">Ver las joyas</a> · <a href="/en/jewelry">See the jewelry</a></noscript>
         </div>
 
         <!-- Product Detail (filled by JS) -->
@@ -187,8 +174,8 @@
         <!-- Not Found State -->
         <div id="product-not-found" class="product-not-found" style="display: none;">
             <div class="not-found-icon">💎</div>
-            <h2 id="not-found-title">Producto no encontrado</h2>
-            <p id="not-found-text">La pieza que buscas no está disponible o el enlace es incorrecto.</p>
+            <h2 id="not-found-title"></h2>
+            <p id="not-found-text"></p>
             <a href="index.html#catalogo" class="not-found-btn" id="not-found-btn">
                 <span>Ver Colección</span>
             </a>
