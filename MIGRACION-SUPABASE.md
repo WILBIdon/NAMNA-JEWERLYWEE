@@ -22,7 +22,7 @@ Sustituir la Hoja de Google y Drive por Postgres y Storage, sin dejar de poder v
 | Esquema aplicado en la base | ✅ 4 tablas, 1 vista, 12 políticas, 1 bucket |
 | Datos migrados | ✅ 17 productos · 60 fotos · 47 textos · 0 fallos |
 | Sitio leyendo de Supabase | ✅ Portada y ficha de producto, 0 peticiones a Google |
-| Panel (`panel.html`) contra Supabase + Auth | ✅ Hecho — falta crear el usuario |
+| Panel (`panel.html`) contra Supabase + Auth | ✅ Hecho — 2 administradores |
 | Fotos en WebP al subir desde el panel | ✅ Hecho (canvas, 1400 px) |
 
 **Ahora mismo el sitio funciona exactamente igual que antes.** Mientras `SUPABASE_URL` esté vacío en
@@ -106,10 +106,10 @@ SUPABASE_ANON_KEY: 'eyJ...',     // la anon / public, NO la service_role
 Con eso el sitio pasa a leer de Supabase. Si Supabase fallara, `js/datos.js` cae solo a Apps Script
 sin que el visitante note nada.
 
-### 5. Crear el usuario del panel ← **pendiente**
+### 5. Crear el usuario del panel ✅ hecho
 
-Authentication → Users → Add user, con tu email y una contraseña nueva.
-(El panel todavía no lo usa: ver «Lo que falta».)
+Comprobado el 29‑dic‑2026: 2 usuarios, los dos en `admins`. Para dar de alta a otra persona,
+`supabase/04-gestionar-admins.sql`.
 
 ### 5b. Rotar la clave secreta ← **pendiente**
 
@@ -149,7 +149,8 @@ una reejecución no lo reintroduzca.
 
 ## Lo que falta
 
-1. **Crear el usuario del panel** en Authentication → Users. Es lo único que falta para usarlo.
+1. **Copiar las fotos fuera de Supabase** de forma automática. Los datos ya se copian cada madrugada
+   (`supabase/05-copias-y-permisos.sql`); los archivos de las fotos, no.
 2. **Mover el frontend a un CDN europeo** (Cloudflare Pages o Vercel). Hoy se sirve desde Railway en
    Miami: `x-railway-edge: mia1`, 122 ms de TTFB. Nada que ver con Supabase, pero es la otra mitad
    del problema de velocidad.

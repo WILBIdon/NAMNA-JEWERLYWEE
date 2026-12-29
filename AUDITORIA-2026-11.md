@@ -97,6 +97,7 @@ _Esfuerzo: horas_
 ## Sin verificar — comprobar antes de actuar
 
 - **[CRITICA]** No existe ninguna copia de seguridad de la base ni de Storage, y el único camino de «recuperación» pisaría lo nuevo  
+  **Verificado y resuelto en parte el 29-dic-2026:** los datos se copian cada madrugada (`supabase/05-copias-y-permisos.sql`). Queda pendiente Storage.  
   Hoy no hay forma de volver atrás ante nada: un borrado, un `update` masivo mal hecho, una fila pisada o una foto eliminada son definitivos. El plan gratuito no guarda copias automáticas, y el reposito  
   _horas_
 

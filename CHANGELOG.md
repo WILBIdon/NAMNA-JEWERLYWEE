@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-29 — Copia diaria de los datos y permisos de Supabase
+
+- **feat:** `supabase/05-copias-y-permisos.sql` — el plan gratuito no guarda copias. Ahora `pg_cron` guarda cada día a las 03:17 UTC una foto de `productos`, `imagenes`, `textos` e `imagenes_sitio` en `copias.diarias`, solo si algo ha cambiado. El esquema `copias` no es accesible desde la API pública. Al final del archivo está cómo recuperar datos.
+- **security:** `anon` ya no puede ejecutar `es_admin()`. `03` se lo quitó a `public`, pero Supabase se lo concede a `anon` por separado. Era inofensivo: a un anónimo siempre le respondía `false`.
+- **security:** `tocar_actualizado()` con `search_path` fijo.
+- **test:** los datos de la copia, reconvertidos en filas, son idénticos a los de las tablas (17 + 67 + 49 + 4, 0 diferencias). Un administrador puede seguir guardando (prueba deshecha) y un visitante sigue viendo los 17 productos. La tarea programada se ejecuta sola.
+- **docs:** el usuario del panel figuraba como pendiente y ya existe.
+- **No cubierto:** los archivos de las fotos (Storage) ni la pérdida del proyecto entero.
+
+---
+
 ## 2026-12-29 — Sacar la documentación de la raíz pública
 
 - **security:** Railway servía el repositorio entero: `/CLAUDE.md`, `/MIGRACION-SUPABASE.md`, `/supabase/schema.sql`, `/scripts/migrar-a-supabase.mjs`, `/_archivo/panel-v1-appsscript.html` y `/package.json` devolvían 200 desde `www.namnafine.com`. Era el mapa de las debilidades del sitio al alcance de cualquiera. El sitio servible se mueve a `publico/` y `npm start` pasa a `npx serve publico`. La documentación, `supabase/`, `scripts/`, `_archivo/` y `servidor_google_apps_script.js` se quedan en la raíz, fuera del directorio servido. Nada se borra.

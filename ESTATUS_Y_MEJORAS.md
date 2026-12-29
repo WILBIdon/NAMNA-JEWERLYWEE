@@ -60,7 +60,8 @@ sin verificar. Los tres primeros por impacto:
 1. **Las 17 fichas de producto no tienen ruta rastreable** — las tarjetas son `<article>` con
    escuchadores de clic, no enlaces, y el sitemap no incluye ninguna. Las fichas ya están preparadas
    para indexarse; falta el camino hacia ellas.
-2. **No hay copias de seguridad** de la base ni de Storage. Un borrado hoy es definitivo.
+2. 🟡 **Copias de seguridad** — desde el 29‑dic‑2026 los datos se copian cada madrugada
+   (`supabase/05-copias-y-permisos.sql`). Falta automatizar la copia de las fotos fuera de Supabase.
 3. **Las miniaturas del catálogo son las fotos a tamaño completo**: 1,47 MB de los 1,71 MB que pesa
    la portada.
 
