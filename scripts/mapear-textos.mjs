@@ -31,10 +31,10 @@ if (!DRY && (!URL_SB || !KEY_SB)) {
 
 // Páginas en el orden en que un visitante las recorre
 const PAGINAS = [
-  { archivo: 'index.html',    nombre: 'Portada',             base: 1000 },
-  { archivo: 'info.html',     nombre: 'Información',         base: 2000 },
-  { archivo: 'producto.html', nombre: 'Ficha de producto',   base: 3000 },
-  { archivo: 'privacidad.html', nombre: 'Privacidad',        base: 4000 }
+  { archivo: 'publico/index.html',    nombre: 'Portada',             base: 1000 },
+  { archivo: 'publico/info.html',     nombre: 'Información',         base: 2000 },
+  { archivo: 'publico/producto.html', nombre: 'Ficha de producto',   base: 3000 },
+  { archivo: 'publico/privacidad.html', nombre: 'Privacidad',        base: 4000 }
 ];
 
 /** Qué papel cumple el elemento según su etiqueta y sus clases. */
