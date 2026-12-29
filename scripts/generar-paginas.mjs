@@ -172,7 +172,7 @@ const tienda = {
 const alternos = rutas => [...IDIOMAS.map(l => [l, rutas(l)]), ['x-default', rutas('en')]]
   .map(([h, u]) => `    <link rel="alternate" hreflang="${h}" href="${SITIO}${u}">`).join('\n');
 
-function pagina({ l, ruta, titulo, desc, imagen, tipoOg, datos, cuerpo }) {
+function pagina({ l, ruta, titulo, desc, imagen, tipoOg, datos, cuerpo, pieza }) {
   const t = T[l];
   return `<!DOCTYPE html>
 ${MARCA_GENERADO}
@@ -202,7 +202,7 @@ ${datos.map(ld).join('\n')}
     <link rel="stylesheet" href="/css/fichas.css">
     <link rel="icon" href="/Logo-namna2.png" type="image/png">
 </head>
-<body>
+<body${pieza ? ` data-pieza="${esc(pieza)}"` : ''}>
     ${cond.gratis ? `<div class="announcement-bar">${esc(t.envioGratis)}</div>` : ''}
     <header class="main-header" id="main-header">
         <div class="header-container">
@@ -218,6 +218,8 @@ ${cuerpo}
         <p><a href="${urlColeccion(l)}">${esc(t.ver)}</a> · <a href="/info#shipping-returns">${esc(t.info)}</a> · <a href="/privacidad">${esc(t.privacidad)}</a></p>
         <p><a href="https://wa.me/${WHATSAPP}">WhatsApp +34 695 261 649</a> · <a href="mailto:${CORREO}">${CORREO}</a> · <a href="https://instagram.com/namnafine">Instagram @namnafine</a></p>
     </footer>
+    <script src="/js/config.js" defer></script>
+    <script src="/js/medir.js" defer></script>
     <script src="/js/ficha.js" defer></script>
     <script src="/js/shield.js" defer></script>
 </body>
@@ -289,7 +291,7 @@ function ficha(p, l) {
 
   return pagina({
     l, ruta: x => urlFicha(p, x), titulo: `${titulo}${conPrecio ? ' · ' + conPrecio : ''} | NAMNA`, desc: resumen,
-    imagen: p.fotos[0], tipoOg: 'product', datos: [producto, m.datos],
+    imagen: p.fotos[0], tipoOg: 'product', datos: [producto, m.datos], pieza: p.id,
     cuerpo: `${m.html}
     <main class="product-page">
         <div class="product-detail">

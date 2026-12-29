@@ -409,6 +409,8 @@ function loadFromCache() {
 
 // ── Render Product ──
 function renderProduct(product) {
+  if (window.NAMNA_MEDIR) NAMNA_MEDIR('ver', product.id);
+
   // Hide loader, show detail
   const loader = document.getElementById('product-loader');
   const detail = document.getElementById('product-detail');
@@ -516,6 +518,7 @@ function renderProduct(product) {
         </button>
       `;
       document.getElementById('product-whatsapp-btn').addEventListener('click', () => {
+        if (window.NAMNA_MEDIR) NAMNA_MEDIR('whatsapp', product.id);
         const message = encodeURIComponent(t('whatsappMessage', { name: product.nombre, id: product.id }));
         window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${message}`, '_blank');
       });

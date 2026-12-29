@@ -2088,6 +2088,7 @@ Una vez recibida e inspeccionada la joya, procesaremos el reembolso o emitiremos
         const texto = encodeURIComponent(
             `¡Hola NAMNA! 💎\n\nSoy ${nombre} (${email}).\n\n${mensaje}`
         );
+        if (window.NAMNA_MEDIR) NAMNA_MEDIR('whatsapp');
         window.open(`https://wa.me/34695261649?text=${texto}`, '_blank');
         return false;
     }
@@ -2096,6 +2097,7 @@ Una vez recibida e inspeccionada la joya, procesaremos el reembolso o emitiremos
     <!-- Lógica principal de la App (i18n, textos dinámicos, Drive Images) -->
     <script src="js/config.js" defer></script>
     <script src="js/datos.js" defer></script>
+    <script src="js/medir.js" defer></script>
     <script src="js/app.js" defer></script>
 
     <!-- Security Shield -->

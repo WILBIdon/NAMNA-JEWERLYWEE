@@ -27,6 +27,7 @@ La ruta activa depende de si `SUPABASE_URL` está relleno en `js/config.js`. Vac
 | `publico/generador-seo.html` | Generador de JSON-LD (`noindex`) |
 | `publico/js/config.js` | **Configuración única.** Se carga antes que todo lo demás |
 | `publico/js/datos.js` | **Capa de datos.** Supabase primero, Apps Script de respaldo |
+| `publico/js/medir.js` | Recuento anónimo de visitas (`NAMNA_MEDIR`). Solo cuenta en `namnafine.com`; se ve en el panel, pestaña «Visitas» |
 | `publico/js/app.js` (1310 ln) | Catálogo: carga, caché, i18n, render, wishlist, búsqueda. `CONFIG` al inicio |
 | `publico/js/producto.js` (782 ln) | Ficha. **Duplica** carga/caché/i18n/`formatPrice` de `app.js` |
 | `publico/js/shield.js` | Anti-clonación (clic derecho, selección, DevTools, anti-iframe) |
@@ -64,7 +65,7 @@ Los scripts de `scripts/` se ejecutan **desde la raíz del repo** y ya apuntan a
 - El repositorio de GitHub es **público**: esta documentación se puede leer ahí aunque la web ya no la sirva. No escribir aquí nada que no deba verse.
 - `admin.html` escribe en Google Sheets, que **ya no alimenta la web**. No usarlo para editar.
 - La `sb_secret_` se compartió por chat durante la migración: conviene rotarla.
-- Analítica preparada pero desactivada (IDs vacíos).
+- Google Analytics y Meta Pixel, desactivados (IDs vacíos). Las visitas se cuentan con `js/medir.js`, sin cookies. No le añadas nada que identifique a una persona ni que se guarde en su dispositivo: `privacidad.html` promete que no lo hace.
 - `panel.html` es estático: la página de login es pública aunque no se pueda entrar. Falta auth básica en el hosting.
 
 ## Seguridad — lo aprendido
@@ -90,6 +91,7 @@ Regla del proyecto: las operaciones destructivas archivan en vez de eliminar. Pr
 | `supabase/schema.sql` | Esquema y políticas RLS |
 | `supabase/05-copias-y-permisos.sql` | Copia diaria y, al final, cómo recuperar datos |
 | `supabase/06-miniaturas.sql` | Foto pequeña de las tarjetas (`imagenes.mini`, `catalogo.miniaturas`) |
+| `supabase/07-visitas.sql` | Totales de visitas por día: tabla `medidas`, `medir()` y `resumen_visitas()` |
 | `PANEL-ADMIN.md` (4 KB) | Puesta en marcha del panel y solución de problemas |
 | `AUDITORIA-2026-11.md` (19 KB) | Backlog de la auditoría: 8 confirmados, 24 sin verificar |
 | `copia-local/BITACORA.md` | Registro de la copia local y hallazgos de eficiencia |

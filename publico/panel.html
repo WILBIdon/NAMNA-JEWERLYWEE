@@ -159,6 +159,46 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
 .foto[draggable]{cursor:grab}
 .foto[draggable]:active{cursor:grabbing}
 #quien{font-family:var(--sans)}
+
+/* Visitas */
+#p-visitas{--barra:#C96A3C}
+.periodo{display:inline-flex;border:1px solid var(--borde);border-radius:var(--r);overflow:hidden;background:var(--blanco)}
+.periodo button{border:none;background:none;padding:.5rem .9rem;color:var(--txt-mut);border-right:1px solid var(--borde)}
+.periodo button:last-child{border-right:none}
+.periodo button[aria-pressed=true]{background:var(--verde);color:var(--crema)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:.8rem}
+.caja{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:.8rem}
+.cifras .caja{margin:0}
+.caja h3{font-family:var(--sans);font-size:13.5px;font-weight:500}
+.cifras .caja h3{color:var(--txt-mut);font-weight:400}
+.cifra{font-size:2rem;font-weight:500;line-height:1.25}
+.columnas{position:relative;display:flex;align-items:flex-end;gap:2px;height:130px;margin-top:1.4rem;border-bottom:1px solid var(--borde)}
+.columnas>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:none}
+.columnas i{display:block;width:100%;max-width:24px;background:var(--barra);border-radius:4px 4px 0 0}
+.columnas>div:hover i,.columnas>div:focus-visible i{filter:brightness(.86)}
+.columnas .tope{position:absolute;top:-1.15rem;left:0;font-size:11px;color:var(--txt-mut)}
+.pies{display:flex;justify-content:space-between;font-size:11px;color:var(--txt-mut);margin-top:.35rem}
+#globo{position:fixed;z-index:60;pointer-events:none;background:var(--verde-osc);color:var(--crema);font-size:12px;padding:.4rem .65rem;border-radius:var(--r);box-shadow:var(--sombra);display:none;white-space:nowrap}
+#globo strong{display:block;font-size:13px}
+.linea{display:grid;grid-template-columns:minmax(110px,190px) 1fr 44px;gap:.8rem;align-items:center;padding:.4rem 0;font-size:13px}
+.linea.joya{grid-template-columns:36px minmax(100px,190px) 1fr 64px 74px;border-bottom:1px solid var(--crema-osc)}
+.linea.joya:last-child{border-bottom:none}
+.linea.cab{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-mut)}
+.linea img{width:36px;height:36px;object-fit:cover;border-radius:var(--r);display:block;background:var(--crema-osc)}
+.linea .num{text-align:right;font-variant-numeric:tabular-nums}
+.pista i{display:block;height:12px;background:var(--barra);border-radius:0 4px 4px 0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.dos .caja{margin-bottom:0}
+#p-visitas details{margin-top:.8rem;font-size:12.5px;color:var(--txt-mut)}
+#p-visitas summary{cursor:pointer}
+#p-visitas table{border-collapse:collapse;margin-top:.5rem;font-variant-numeric:tabular-nums}
+#p-visitas th,#p-visitas td{text-align:right;padding:.2rem 1.4rem .2rem 0;font-weight:400}
+#p-visitas th:first-child,#p-visitas td:first-child{text-align:left}
+@media(max-width:720px){
+  .cifras{gap:.5rem}.cifras .caja{padding:.8rem .7rem}.cifra{font-size:1.5rem}
+  .dos{grid-template-columns:1fr}
+  .linea.joya{grid-template-columns:36px 1fr 56px 68px}.linea.joya .pista{display:none}
+}
 </style>
 
 </head>
@@ -199,6 +239,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
     <button role="tab" aria-selected="true"  data-panel="p-productos">Productos <span id="n-productos"></span></button>
     <button role="tab" aria-selected="false" data-panel="p-textos">Textos de la web <span id="n-textos"></span></button>
     <button role="tab" aria-selected="false" data-panel="p-imagenes">Imágenes de diseño <span id="n-imagenes"></span></button>
+    <button role="tab" aria-selected="false" data-panel="p-visitas">Visitas</button>
     <button role="tab" aria-selected="false" data-panel="p-ayuda">Ayuda</button>
   </nav>
 
@@ -252,6 +293,23 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
       <div id="lista-imagenes"><div class="vacio"><span class="cargando"></span> Cargando…</div></div>
     </section>
 
+    <!-- Visitas -->
+    <section class="panel" id="p-visitas">
+      <div class="nota">
+        Totales por día, sin cookies ni datos de nadie. Tus visitas no se cuentan en los navegadores
+        donde hayas entrado a este panel: entra una vez desde el móvil para que tampoco cuente.
+      </div>
+      <div class="barra">
+        <div class="periodo" role="group" aria-label="Periodo">
+          <button type="button" data-dias="7"  aria-pressed="false">7 días</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+          <button type="button" data-dias="90" aria-pressed="false">90 días</button>
+        </div>
+      </div>
+      <div id="visitas"><div class="vacio"><span class="cargando"></span> Cargando visitas…</div></div>
+      <div id="globo" role="status"></div>
+    </section>
+
     <!-- Ayuda -->
     <section class="panel" id="p-ayuda">
       <div class="nota">
@@ -268,6 +326,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
           <li><strong>Fotos</strong> — se convierten a WebP y se reducen a 1400&nbsp;px en tu navegador antes de subirlas, y se crea sola una versión pequeña para el catálogo. La primera es la principal.</li>
           <li><strong>Stock vacío</strong> — sin control de inventario. <strong>0</strong> — se muestra «Agotado».</li>
           <li><strong>Archivados</strong> — el filtro los enseña y desde ahí se pueden devolver.</li>
+          <li><strong>Visitas</strong> — cuánta gente llega y desde dónde, qué joyas abre y cuántas veces pulsa WhatsApp.</li>
         </ul>
       </div>
       <div class="texto-item">
@@ -631,6 +690,8 @@ async function abrirApp() {
   document.getElementById('login').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   document.getElementById('quien').textContent = SESION.email;
+  // js/medir.js lo lee: quien gestiona la tienda no cuenta como visita.
+  try { localStorage.setItem('namna_no_contar', '1'); } catch (e) {}
   await cargar();
 }
 
@@ -664,7 +725,10 @@ async function cargar() {
 }
 
 document.getElementById('btn-recargar').onclick = async function () {
-  this.disabled = true; await cargar(); this.disabled = false; aviso('Datos recargados.', 'ok');
+  this.disabled = true;
+  await cargar();
+  if (document.getElementById('p-visitas').classList.contains('activo')) await cargarVisitas();
+  this.disabled = false; aviso('Datos recargados.', 'ok');
 };
 document.getElementById('btn-cache').onclick = function () {
   try { localStorage.removeItem('namna_catalog'); } catch (e) {}
@@ -675,7 +739,123 @@ document.getElementById('btn-cache').onclick = function () {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('activo', p.id === b.dataset.panel));
+  if (b.dataset.panel === 'p-visitas') cargarVisitas();
 });
+
+/* ── Visitas (supabase/07-visitas.sql) ──────────────────────── */
+let DIAS_VISITAS = 30;
+const NOMBRE_ORIGEN = {
+  directo: 'Directo o sin identificar', google: 'Google', bing: 'Bing', buscador: 'Otros buscadores',
+  chatgpt: 'ChatGPT (IA)', claude: 'Claude (IA)', gemini: 'Gemini (IA)', perplexity: 'Perplexity (IA)',
+  copilot: 'Copilot (IA)', grok: 'Grok (IA)', 'otra-ia': 'Otras IA',
+  instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', pinterest: 'Pinterest',
+  whatsapp: 'WhatsApp', x: 'X (Twitter)', otro: 'Otras webs'
+};
+const NOMBRE_IDIOMA = { es: 'Español', en: 'Inglés', de: 'Alemán', fr: 'Francés', it: 'Italiano', pt: 'Portugués', '': 'Sin identificar' };
+const cifra = n => Number(n || 0).toLocaleString('es-ES');
+const veces = (n, uno, varios) => `${cifra(n)} ${n === 1 ? uno : varios}`;
+const diaCorto = d => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+
+document.querySelectorAll('.periodo button').forEach(b => b.onclick = () => {
+  DIAS_VISITAS = Number(b.dataset.dias);
+  document.querySelectorAll('.periodo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  cargarVisitas();
+});
+
+async function cargarVisitas() {
+  const cont = document.getElementById('visitas'), dias = DIAS_VISITAS;
+  try {
+    const r = await db('rpc/resumen_visitas', { method: 'POST', body: JSON.stringify({ dias }) });
+    if (dias === DIAS_VISITAS) pintarVisitas(r);   // si ya se ha pulsado otro periodo, este sobra
+  } catch (e) {
+    cont.innerHTML = `<div class="caja vacio">No se han podido leer las visitas: ${esc(e.message)}</div>`;
+  }
+}
+
+/** Lista de barras de mayor a menor, con la cifra al lado. */
+function barras(pares) {
+  const lista = pares.filter(p => p[1] > 0).sort((a, b) => b[1] - a[1]), max = lista.length ? lista[0][1] : 1;
+  return lista.map(([n, v]) =>
+    `<div class="linea"><span>${esc(n)}</span><span class="pista"><i style="width:${v / max * 100}%"></i></span><span class="num">${cifra(v)}</span></div>`).join('')
+    || '<p class="meta">Sin visitas en este periodo.</p>';
+}
+
+function pintarVisitas(r) {
+  const cont = document.getElementById('visitas');
+  if (!r.primero) {
+    cont.innerHTML = '<div class="caja vacio">Todavía no hay visitas contadas. Aparecerán aquí en cuanto entre alguien.</div>';
+    return;
+  }
+  const t = r.totales;
+  // Solo se compara si el periodo anterior se midió entero.
+  const anterior = new Date(r.desde + 'T12:00:00'); anterior.setDate(anterior.getDate() - DIAS_VISITAS);
+  const comparable = new Date(r.primero + 'T12:00:00') <= anterior;
+  const antes = que => comparable ? `<div class="meta">${cifra(r.antes[que])} en los ${DIAS_VISITAS} días anteriores</div>` : '';
+
+  // 90 columnas no se leen: de siete en siete, contando desde hoy.
+  let cols = r.dias.map(d => ({ ...d, nombre: diaCorto(d.dia) }));
+  if (DIAS_VISITAS > 30) {
+    const sem = [];
+    for (let fin = cols.length; fin > 0; fin -= 7) {
+      const g = cols.slice(Math.max(0, fin - 7), fin);
+      sem.unshift({ nombre: g.length > 1 ? `${g[0].nombre} – ${g[g.length - 1].nombre}` : g[0].nombre,
+        entrada: g.reduce((a, x) => a + x.entrada, 0), whatsapp: g.reduce((a, x) => a + x.whatsapp, 0) });
+    }
+    cols = sem;
+  }
+  const cada = DIAS_VISITAS > 30 ? 'semana' : 'día', max = Math.max(1, ...cols.map(c => c.entrada));
+
+  const joyas = DATOS.productos.filter(p => p.visible && !p.archivado || r.piezas[p.id])
+    .map(p => ({ p, ver: 0, whatsapp: 0, ...r.piezas[p.id] }))
+    .sort((a, b) => b.ver - a.ver || b.whatsapp - a.whatsapp);
+  const maxVer = Math.max(1, ...joyas.map(j => j.ver));
+  const sinJoya = (r.piezas[''] || {}).whatsapp || 0;
+  const ia = ['chatgpt', 'claude', 'gemini', 'perplexity', 'copilot', 'grok', 'otra-ia'].reduce((a, k) => a + (r.origenes[k] || 0), 0);
+
+  cont.innerHTML = `
+    <div class="cifras">
+      <div class="caja"><h3>Visitas</h3><div class="cifra">${cifra(t.entrada)}</div>${antes('entrada')}</div>
+      <div class="caja"><h3>Joyas abiertas</h3><div class="cifra">${cifra(t.ver)}</div>${antes('ver')}</div>
+      <div class="caja"><h3>Clics en WhatsApp</h3><div class="cifra">${cifra(t.whatsapp)}</div>${antes('whatsapp')}</div>
+    </div>
+    <div class="caja">
+      <h3>Visitas por ${cada}</h3>
+      <div class="columnas"><span class="tope">Máximo: ${cifra(max === 1 && !t.entrada ? 0 : max)}</span>${cols.map((c, i) =>
+        `<div tabindex="0" data-i="${i}" aria-label="${esc(c.nombre)}: ${veces(c.entrada, 'visita', 'visitas')}, ${veces(c.whatsapp, 'clic', 'clics')} en WhatsApp"><i style="height:${c.entrada / max * 100}%"></i></div>`).join('')}</div>
+      <div class="pies"><span>${esc(diaCorto(r.desde))}</span><span>Hoy</span></div>
+      <details><summary>Ver en tabla</summary>
+        <table><tr><th>${cada === 'día' ? 'Día' : 'Semana'}</th><th>Visitas</th><th>WhatsApp</th></tr>${[...cols].reverse().map(c =>
+          `<tr><td>${esc(c.nombre)}</td><td>${cifra(c.entrada)}</td><td>${cifra(c.whatsapp)}</td></tr>`).join('')}</table>
+      </details>
+    </div>
+    <div class="caja">
+      <h3>Qué joyas interesan</h3>
+      <div class="linea joya cab"><span></span><span>Joya</span><span class="pista"></span><span class="num">Abierta</span><span class="num">WhatsApp</span></div>
+      ${joyas.map(({ p, ver, whatsapp }) => { const f = p.imagenes[0]; return `<div class="linea joya">
+        ${f ? `<img src="${esc(f.mini || f.url)}" alt="" loading="lazy">` : '<span></span>'}<span>${esc(p.nombre || p.id)}</span>
+        <span class="pista"><i style="width:${ver / maxVer * 100}%"></i></span><span class="num">${cifra(ver)}</span><span class="num">${cifra(whatsapp)}</span></div>`; }).join('')}
+      ${sinJoya ? `<p class="meta" style="margin:.7rem 0 0">Y ${veces(sinJoya, 'clic', 'clics')} en WhatsApp sin una joya concreta: el botón flotante, el pie de página o el formulario.</p>` : ''}
+    </div>
+    <div class="dos">
+      <div class="caja"><h3>Desde dónde llegan</h3>${barras(Object.entries(r.origenes).map(([k, v]) => [NOMBRE_ORIGEN[k] || k, v]))}
+        <p class="meta" style="margin:.6rem 0 0">Desde asistentes de IA: ${cifra(ia)}</p></div>
+      <div class="caja"><h3>En qué idioma ven la web</h3>${barras(Object.entries(r.idiomas).map(([k, v]) => [NOMBRE_IDIOMA[k] || k, v]))}</div>
+    </div>`;
+
+  const globo = document.getElementById('globo');
+  cont.querySelectorAll('.columnas>div').forEach(d => {
+    const c = cols[d.dataset.i];
+    const ver = () => {
+      globo.innerHTML = `<strong>${veces(c.entrada, 'visita', 'visitas')}</strong>${esc(c.nombre)} · ${veces(c.whatsapp, 'clic', 'clics')} en WhatsApp`;
+      globo.style.display = 'block';
+      const q = d.getBoundingClientRect(), a = globo.offsetWidth;
+      globo.style.left = Math.max(8, Math.min(innerWidth - a - 8, q.left + q.width / 2 - a / 2)) + 'px';
+      globo.style.top = q.top - globo.offsetHeight - 6 + 'px';
+    };
+    d.onpointerenter = d.onfocus = ver;
+    d.onpointerleave = d.onblur = () => { globo.style.display = 'none'; };
+  });
+}
 
 /* ── Lista de productos ─────────────────────────────────────── */
 function productosFiltrados() {

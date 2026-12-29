@@ -117,6 +117,17 @@ hace falta auth básica en el hosting.
 
 ---
 
+## Pestaña «Visitas»
+
+Cuánta gente llega y desde dónde, qué joyas abre y cuántas veces pulsa WhatsApp. Son totales por día,
+sin cookies ni datos de nadie.
+
+- Cuenta **visitas, no personas**: quien entra dos veces cuenta dos.
+- Un clic en WhatsApp no garantiza que enviara el mensaje.
+- Tus visitas no cuentan en los navegadores donde hayas entrado al panel. Entra una vez desde el móvil.
+
+---
+
 ## Si algo falla
 
 | Mensaje | Qué pasa |
