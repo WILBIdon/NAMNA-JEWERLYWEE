@@ -93,7 +93,8 @@
       stock: (item.stock === null || item.stock === undefined || Number(item.stock) === 0)
         ? null : Number(item.stock),
       visible: item.visible !== false,
-      imagenes: imgs
+      imagenes: imgs,
+      miniaturas: Array.isArray(item.miniaturas) ? item.miniaturas.map(limpiar) : []
     };
 
     Object.defineProperties(obj, {

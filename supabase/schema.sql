@@ -65,6 +65,7 @@ create table if not exists public.imagenes (
   producto_id    text        not null references public.productos(id) on update cascade,
   ruta           text        not null,          -- ruta dentro del bucket de Storage
   url            text        not null,          -- URL pública completa
+  mini           text,                          -- URL de la versión pequeña; vacía = se usa la grande
   orden          integer     not null default 0,
   ancho          integer,
   alto           integer,
@@ -183,7 +184,13 @@ select
       where i.producto_id = p.id and i.archivada = false),
     '[]'::jsonb
   ) as imagenes,
-  p.creado_en, p.actualizado_en
+  p.creado_en, p.actualizado_en,
+  coalesce(
+    (select jsonb_agg(coalesce(i.mini, i.url) order by i.orden)
+       from public.imagenes i
+      where i.producto_id = p.id and i.archivada = false),
+    '[]'::jsonb
+  ) as miniaturas
 from public.productos p
 where p.archivado = false
 order by p.orden, p.creado_en desc;

@@ -210,6 +210,10 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
         Ya no hay que «publicar» nada.
         <button class="btn txt" id="btn-cache" style="color:var(--verde)">Limpiar mi caché local</button>
       </div>
+      <div class="nota" id="aviso-minis" hidden>
+        <span id="texto-minis"></span> Con ella la web carga más rápido; la foto grande no se toca.
+        <button class="btn sec peq" id="btn-minis" style="margin-left:.5rem">Crear ahora</button>
+      </div>
       <div class="barra">
         <input class="campo" type="search" id="buscar" placeholder="Buscar por nombre, ID o categoría…">
         <select class="campo" id="filtro" style="width:auto">
@@ -261,7 +265,7 @@ main{max-width:1180px;margin:0 auto;padding:1.5rem}
           <li><strong>Interruptor verde</strong> — publica o retira el producto de la web al instante.</li>
           <li><strong>Editar</strong> — nombre, precio, stock, categoría y descripción en los dos idiomas, más las fotos.</li>
           <li><strong>Nuevo producto</strong> — el ID debe ser único; es lo que aparece en la URL de la ficha.</li>
-          <li><strong>Fotos</strong> — se convierten a WebP y se reducen a 1400&nbsp;px en tu navegador antes de subirlas. La primera es la principal.</li>
+          <li><strong>Fotos</strong> — se convierten a WebP y se reducen a 1400&nbsp;px en tu navegador antes de subirlas, y se crea sola una versión pequeña para el catálogo. La primera es la principal.</li>
           <li><strong>Stock vacío</strong> — sin control de inventario. <strong>0</strong> — se muestra «Agotado».</li>
           <li><strong>Archivados</strong> — el filtro los enseña y desde ahí se pueden devolver.</li>
         </ul>
@@ -373,6 +377,8 @@ const ANON   = CFG.SUPABASE_ANON_KEY;
 const BUCKET = 'productos';
 const ANCHO_MAX = 1400;
 const CALIDAD = 0.82;
+const ANCHO_MINI = 720;
+const CALIDAD_MINI = 0.75;
 const LLAVE = 'namna_panel_sesion';
 
 let SESION = null;              // { access_token, refresh_token, expires_at, email }
@@ -514,34 +520,93 @@ async function subirArchivo(ruta, blob) {
 }
 
 /**
- * Reduce a 1400 px y convierte a WebP en el navegador antes de subir.
- * Sin esto, cada foto nueva entraría pesando lo que salga de la cámara:
- * las originales de Drive eran PNG de 5-6 MB.
+ * Dibuja la imagen en un lienzo y la devuelve comprimida.
+ * `medidas` recibe el tamaño original y dice qué trozo se copia y a qué tamaño.
  */
-function aWebp(archivo) {
+function convertir(archivo, medidas, calidad) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     const url = URL.createObjectURL(archivo);
     img.onload = () => {
       URL.revokeObjectURL(url);
-      const escala = Math.min(1, ANCHO_MAX / img.naturalWidth);
-      const w = Math.round(img.naturalWidth * escala);
-      const h = Math.round(img.naturalHeight * escala);
+      const { sx, sy, sw, sh, w, h } = medidas(img.naturalWidth, img.naturalHeight);
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, w, h);
-      c.toBlob(
-        b => b ? resolve({ blob: b, ancho: w, alto: h })
-               : reject(new Error('el navegador no pudo convertir la imagen')),
-        'image/webp', CALIDAD
-      );
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      const listo = b => b ? resolve({ blob: b, ancho: w, alto: h })
+                           : reject(new Error('el navegador no pudo convertir la imagen'));
+      c.toBlob(b => {
+        if (!b || b.type === 'image/webp') return listo(b);
+        // Safari no sabe crear WebP y devuelve un PNG enorme: se usa JPEG.
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        c.toBlob(listo, 'image/jpeg', calidad);
+      }, 'image/webp', calidad);
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('no es una imagen válida')); };
     img.src = url;
   });
 }
+
+/**
+ * Reduce a 1400 px y convierte a WebP en el navegador antes de subir.
+ * Sin esto, cada foto nueva entraría pesando lo que salga de la cámara:
+ * las originales de Drive eran PNG de 5-6 MB.
+ */
+function aWebp(archivo) {
+  return convertir(archivo, (pw, ph) => {
+    const escala = Math.min(1, ANCHO_MAX / pw);
+    return { sx: 0, sy: 0, sw: pw, sh: ph, w: Math.round(pw * escala), h: Math.round(ph * escala) };
+  }, CALIDAD);
+}
+
+/** Recorte central a 3:4: justo lo que enseña la tarjeta del catálogo. */
+async function subirMini(archivo, ruta) {
+  const { blob } = await convertir(archivo, (pw, ph) => {
+    const sw = Math.min(pw, ph * 3 / 4), sh = sw * 4 / 3;
+    const w = Math.round(Math.min(ANCHO_MINI, sw));
+    return { sx: (pw - sw) / 2, sy: (ph - sh) / 2, sw, sh, w, h: Math.round(w * 4 / 3) };
+  }, CALIDAD_MINI);
+  return subirArchivo('_mini/' + ruta, blob);
+}
+
+/* ── Fotos pequeñas que faltan ──────────────────────────────── */
+const sinMini = () => DATOS.productos.flatMap(p => p.imagenes).filter(f => !f.mini);
+
+function pintarMinis() {
+  const n = sinMini().length;
+  document.getElementById('aviso-minis').hidden = n === 0;
+  document.getElementById('texto-minis').textContent = n === 1
+    ? 'Hay 1 foto sin versión pequeña para el catálogo.'
+    : `Hay ${n} fotos sin versión pequeña para el catálogo.`;
+}
+
+document.getElementById('btn-minis').onclick = async function () {
+  const lista = sinMini();
+  let fallos = 0;
+  this.disabled = true;
+  for (let i = 0; i < lista.length; i++) {
+    const f = lista[i];
+    this.innerHTML = `<span class="cargando"></span> ${i + 1} de ${lista.length}…`;
+    try {
+      const r = await fetch(f.url);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const mini = await subirMini(await r.blob(), f.ruta);
+      await dbUpdate('imagenes?id=eq.' + f.id, { mini });
+      f.mini = mini;
+    } catch (e) {
+      fallos++;
+      console.warn('Foto pequeña de ' + f.ruta + ':', e.message);
+    }
+  }
+  this.disabled = false; this.textContent = 'Crear ahora';
+  pintarMinis();
+  if (fallos) aviso(`${fallos} no se pudieron crear. Vuelve a pulsar para reintentarlo.`, 'err');
+  else aviso('Fotos pequeñas creadas.', 'ok');
+};
 
 /* ── Login ──────────────────────────────────────────────────── */
 document.getElementById('form-login').addEventListener('submit', async ev => {
@@ -573,7 +638,7 @@ async function abrirApp() {
 async function cargar() {
   try {
     const [productos, textos, imagenesSitio] = await Promise.all([
-      dbGet('productos?select=*,imagenes(id,ruta,url,orden,archivada)&order=orden.asc,creado_en.desc'),
+      dbGet('productos?select=*,imagenes(id,ruta,url,mini,orden,archivada)&order=orden.asc,creado_en.desc'),
       dbGet('textos?select=id,es,en,nota,pagina,seccion,papel,orden_ui&order=orden_ui.asc,id.asc'),
       dbGet('imagenes_sitio?select=clave,url,ruta')
     ]);
@@ -591,6 +656,7 @@ async function cargar() {
     document.getElementById('n-textos').textContent = '(' + textos.length + ')';
     document.getElementById('n-imagenes').textContent = '(' + HUECOS.length + ')';
     pintarProductos();
+    pintarMinis();
     pintarTextos();
     pintarImagenes();
     rellenarCategorias();
@@ -805,8 +871,10 @@ async function subirFotos(archivos) {
       const { blob, ancho, alto } = await aWebp(f);
       const ruta = `${carpeta}/${String(siguiente).padStart(2, '0')}-${Date.now()}.webp`;
       const url = await subirArchivo(ruta, blob);
+      // Si falla la pequeña, la foto sigue adelante: la web usa la grande.
+      const mini = await subirMini(f, ruta).catch(() => null);
       const [fila] = await dbInsert('imagenes', {
-        producto_id: EDITANDO.id, ruta, url, orden: siguiente,
+        producto_id: EDITANDO.id, ruta, url, mini, orden: siguiente,
         ancho, alto, bytes: blob.size
       });
       EDITANDO.imagenes.push(fila);
@@ -819,6 +887,7 @@ async function subirFotos(archivos) {
   }
   estado.textContent = '';
   pintarProductos();
+  pintarMinis();
 }
 
 /* ── Guardar y archivar ─────────────────────────────────────── */

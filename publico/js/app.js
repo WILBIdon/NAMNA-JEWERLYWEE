@@ -735,7 +735,7 @@ function renderNuevos(products = state.products) {
       <div class="nuevos-card-image">
         ${product.stock !== null && product.stock <= 0 ? `<span class="product-badge" style="background: var(--color-text-muted);">${t('outOfStock')}</span>` : ''}
         ${product.stock !== null && product.stock <= 5 && product.stock > 0 ? `<span class="product-badge" style="background: var(--color-accent);">${t('onlyLeft', {n: product.stock}).replace('⚡ ', '')}</span>` : ''}
-        <img src="${product.imagenes[0]}" alt="${product.nombre}" onerror="this.onerror=null; this.src='${CATEGORY_IMAGE_FALLBACK[product._categoria_es] || CATEGORY_IMAGE_FALLBACK._default}'" />
+        <img src="${fotoTarjeta(product)}" alt="${product.nombre}" onerror="this.onerror=null; this.src='${CATEGORY_IMAGE_FALLBACK[product._categoria_es] || CATEGORY_IMAGE_FALLBACK._default}'" />
       </div>
       <div class="nuevos-card-info">
         <p class="nuevos-card-category">${getSingularCategory(product.categoria)}</p>
@@ -898,13 +898,18 @@ function injectProductSchema(products) {
   document.head.appendChild(script);
 }
 
+/** Foto recortada a 3:4 para tarjetas; la grande si aún no existe. */
+function fotoTarjeta(product) {
+  return (product.miniaturas && product.miniaturas[0]) || product.imagenes[0];
+}
+
 function createProductCard(product, index) {
   const card = document.createElement('article');
   card.className = 'product-card';
   card.style.transitionDelay = `${index * 0.08}s`;
 
   // La imagen principal de la card siempre es la primera del array
-  const mainImage = product.imagenes[0];
+  const mainImage = fotoTarjeta(product);
 
   let stockHTML = '';
   if (product.stock !== null) {
@@ -957,6 +962,11 @@ function createProductCard(product, index) {
     openModal(product);
   };
   card.querySelectorAll('a[href]').forEach(a => a.addEventListener('click', abrirModal));
+  // La tarjeta ya no descarga la foto grande: se adelanta al pasar el ratón
+  // para que el modal siga abriéndose con la foto puesta.
+  card.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') new Image().src = product.imagenes[0];
+  }, { once: true });
   card.querySelector('.quick-view-btn').addEventListener('click', (e) => { e.stopPropagation(); openModal(product); });
   card.querySelector('.wishlist-heart-btn').addEventListener('click', (e) => { e.stopPropagation(); toggleWishlist(product.id, e.currentTarget); });
   return card;
@@ -1003,7 +1013,8 @@ function openModal(product) {
   if (product.imagenes.length > 1) {
     galleryHTML = `<div class="modal-gallery">`;
     product.imagenes.forEach((imgUrl, idx) => {
-      galleryHTML += `<img src="${imgUrl}" class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="changeModalMainImage(this, '${imgUrl}')" />`;
+      const mini = (product.miniaturas && product.miniaturas[idx]) || imgUrl;
+      galleryHTML += `<img src="${mini}" class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="changeModalMainImage(this, '${imgUrl}')" />`;
     });
     galleryHTML += `</div>`;
   }
@@ -1020,10 +1031,11 @@ function openModal(product) {
     }
   }
 
+  // Mientras llega la foto grande se ve la pequeña, que ya está descargada.
   dom.modalBody.innerHTML = `
     <div class="modal-media-container">
       <div class="modal-image-wrapper" onclick="this.classList.toggle('fullscreen')">
-        <img id="modal-main-image" src="${product.imagenes[0]}" alt="${product.nombre}" onerror="this.onerror=null; this.src='${CATEGORY_IMAGE_FALLBACK[product._categoria_es] || CATEGORY_IMAGE_FALLBACK._default}'" />
+        <img id="modal-main-image" src="${product.imagenes[0]}" alt="${product.nombre}" fetchpriority="high" style="background: url('${fotoTarjeta(product)}') center / contain no-repeat" onerror="this.style.background=''; this.onerror=null; this.src='${CATEGORY_IMAGE_FALLBACK[product._categoria_es] || CATEGORY_IMAGE_FALLBACK._default}'" />
         <div class="zoom-hint">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
         </div>
@@ -1063,6 +1075,14 @@ function openModal(product) {
       </div>
     </div>
   `;
+
+  // Cuando ya se ve la principal, se traen las demás para que cambiar de
+  // foto sea inmediato sin que compitan con ella.
+  const fotoGrande = document.getElementById('modal-main-image');
+  fotoGrande.addEventListener('load', () => {
+    fotoGrande.style.background = '';
+    product.imagenes.slice(1).forEach(url => { new Image().src = url; });
+  }, { once: true });
 
   dom.modal.classList.add('active');
   dom.modal.setAttribute('aria-hidden', 'false');
@@ -1221,7 +1241,7 @@ function initSearch() {
     
     results.forEach(p => {
       html += `<div class="search-result-item" onclick="document.getElementById('search-overlay').classList.remove('active'); window.openModalById('${p.id}')">
-        <img src="${p.imagenes[0]}" class="search-result-img" />
+        <img src="${fotoTarjeta(p)}" class="search-result-img" />
         <div class="search-result-info">
           <span class="search-result-name">${p.nombre}</span>
           <span class="search-result-cat">${p.categoria} - ${formatPrice(p.precioPublico)}</span>
@@ -1331,7 +1351,7 @@ function renderWishlistDrawer() {
     if (!p) return;
     html += `
       <div class="search-result-item" style="position:relative;">
-        <img src="${p.imagenes[0]}" class="search-result-img" onclick="window.openModalById('${p.id}')" />
+        <img src="${fotoTarjeta(p)}" class="search-result-img" onclick="window.openModalById('${p.id}')" />
         <div class="search-result-info" onclick="window.openModalById('${p.id}')" style="flex:1;">
           <span class="search-result-name">${p.nombre}</span>
           <span class="search-result-cat">${p.categoria} - ${formatPrice(p.precioPublico)}</span>

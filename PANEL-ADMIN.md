@@ -41,6 +41,10 @@ Al subir, el navegador las reduce a 1400 px y las convierte a WebP **antes** de 
 Comprobado: un PNG de 82 KB sale a 10 KB; los originales de 5-6 MB quedan en torno a 80 KB.
 No hace falta que prepares nada: arrastra la foto tal cual salga de la cámara.
 
+A la vez se crea una versión pequeña para las tarjetas del catálogo. Si alguna foto no la tiene,
+arriba de la lista de productos sale un aviso con el botón **Crear ahora**. Es seguro pulsarlo las
+veces que haga falta: solo crea las que faltan y no toca la foto grande.
+
 La primera foto es la principal, la de la tarjeta. Para cambiarla, arrastra otra al primer puesto.
 
 ### Los textos dicen dónde van
