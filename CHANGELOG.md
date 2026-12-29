@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-29 — Fotos pequeñas para el catálogo
+
+- **feat:** `supabase/06-miniaturas.sql` — columna `imagenes.mini` y columna `miniaturas` al final de la vista `catalogo`. Si una foto no tiene versión pequeña, la vista devuelve la grande.
+- **feat:** `panel.html` — al subir una foto se crea también su versión pequeña (recorte 3:4, 720 px) en la carpeta `_mini/` de Storage. Un aviso con el botón «Crear ahora» la genera para las fotos que ya existían; las grandes no se tocan.
+- **perf:** `app.js` — tarjetas, novedades, búsqueda, favoritos y tira de fotos del modal usan la pequeña. La principal del modal, la ficha y los datos para Google siguen con la grande. Mientras llega la grande se ve la pequeña. Medido en local con red simulada: catálogo completo de 1.830 a 712 KB; primeras fotos en 4G floja, de 4,0 a 2,3 s.
+- **fix:** `panel.html` — Safari no sabe crear WebP y subía un PNG mucho más pesado; ahora usa JPEG.
+- **Pendiente:** pulsar «Crear ahora» en el panel una vez publicado. Hasta entonces la web sigue con las fotos grandes.
+
 ## 2026-12-29 — Copia diaria de los datos y permisos de Supabase
 
 - **feat:** `supabase/05-copias-y-permisos.sql` — el plan gratuito no guarda copias. Ahora `pg_cron` guarda cada día a las 03:17 UTC una foto de `productos`, `imagenes`, `textos` e `imagenes_sitio` en `copias.diarias`, solo si algo ha cambiado. El esquema `copias` no es accesible desde la API pública. Al final del archivo está cómo recuperar datos.
